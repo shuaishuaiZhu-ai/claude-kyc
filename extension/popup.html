@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Claude KYC 查询</title>
+<link rel="stylesheet" href="popup.css">
+<header><img src="icon48.png" width="28" height="28" alt=""><strong>Claude KYC</strong></header>
+<main>
+  <h1>身份验证状态</h1>
+  <p id="summary" role="status">查看当前账号下各组织的 KYC 状态。</p>
+  <div id="results"></div>
+  <div class="actions">
+    <button id="refresh">查询状态</button>
+    <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" id="open" hidden>打开 Claude ↗</a>
+    <button id="copy" hidden>复制摘要</button>
+  </div>
+</main>
+<script type="module" src="popup.mjs"></script>
+</html>

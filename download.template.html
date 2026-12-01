@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Claude KYC · Chrome 扩展下载</title>
+  <style>
+    :root{font-family:"DM Sans","Microsoft YaHei",sans-serif;color:#292c26;background:#faf8f2;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid #bd603c;outline-offset:5px}
+    .wrap{width:min(1050px,calc(100% - 64px));margin:auto}
+    header,footer{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #dcdad1}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.03em}.brand img{width:34px;height:34px}nav a,footer a{text-underline-offset:4px;font-size:14px}
+    .hero{display:grid;grid-template-columns:1fr .92fr;align-items:center;gap:7%;padding:68px 0}
+    h1{font-size:clamp(42px,5.7vw,72px);line-height:1.12;letter-spacing:-.065em;margin:0}
+    .latin{font:normal 1.1em/1.05 Georgia,serif;color:#9b503b;letter-spacing:-.065em}
+    .lead{max-width:35em;font-size:17px;line-height:1.8;color:#54584f;margin:22px 0}
+    .download{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:#2d4033;color:white;border-radius:9px;padding:14px 20px;font-size:16px;font-weight:650}
+    .download:hover{background:#3f5846}.download b{font-size:22px;line-height:1}.meta,figcaption{font:12px/1.6 "IBM Plex Mono",monospace;color:#606358}
+    .meta{margin:10px 0 0}.preview{margin:0;padding:36px clamp(18px,3.2vw,44px) 18px;border:1px solid #d8d8c8;border-radius:18px;background-color:#e9eadc;background-image:radial-gradient(#cccebd 1px,transparent 1px);background-size:10px 10px}
+    .window{border:1px solid #cecec2;border-radius:13px;background:#fbf9f4;box-shadow:0 12px 26px #36432b16;overflow:hidden}
+    .bar{padding:12px 16px;border-bottom:1px solid #deded3;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.bar img{width:23px;height:23px}
+    .panel{padding:19px}.panel h2{margin:0 0 12px;font-size:22px}.row{background:#fff;border:1px solid #dfdfd6;padding:11px 13px;border-radius:8px;margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+    .pill{padding:3px 7px;border-radius:4px;color:#33533c;background:#e4efe1;font-size:12px}.pending{background:#fcf0d4;color:#705013}
+    figcaption{text-align:center;margin-top:13px}
+    #install{border-top:1px solid #dcdad1;padding:32px 0 24px}#install h2{margin:0 0 18px;font-size:25px}
+    ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0;list-style:none;counter-reset:step}li{counter-increment:step}li:before{content:"0" counter(step);display:block;font:16px Georgia,serif;color:#96523f;margin-bottom:8px}
+    li strong{font-size:17px}li p{margin:7px 0 0;color:#54584f;line-height:1.75;font-size:14px}code{font-size:.95em;overflow-wrap:anywhere}
+    details{margin:0 0 24px;color:#555b50;font-size:13px}details code{display:block;margin-top:8px}summary{cursor:pointer}
+    footer{border-top:1px solid #dcdad1;border-bottom:none;color:#626457;font-size:13px;gap:14px}
+    @media(max-width:720px){.wrap{width:calc(100% - 36px)}.hero{grid-template-columns:1fr;gap:28px;padding:36px 0}.preview{width:100%;max-width:480px}.lead{margin:16px 0}ol{grid-template-columns:1fr;gap:16px}li:before{display:inline-block;margin:0 10px 0 0}li p{margin-left:28px}footer{flex-wrap:wrap}}
+  </style>
+</head>
+<body><div class="wrap">
+  <header><div class="brand"><img src="icon.png" alt="">Claude KYC</div><nav><a href="#install">安装指南 ↓</a></nav></header>
+  <main>
+    <section class="hero"><div>
+      <h1><span class="latin" lang="en">Claude KYC</span><br>身份验证查询</h1>
+      <p class="lead">在 Chrome 工具栏查看每个 Claude 组织的验证状态。查询使用当前标签页的登录状态，无需填写密钥。</p>
+      <a class="download" href="releases/{{FILENAME}}" download><b aria-hidden="true">↓</b> 下载 Chrome 扩展</a>
+      <p class="meta">v{{VERSION}} · ZIP · {{SIZE}} KiB</p>
+    </div>
+    <figure class="preview"><div class="window">
+      <div class="bar"><img src="icon.png" alt="">Claude KYC</div>
+      <div class="panel"><h2>身份验证状态</h2><div class="row">个人工作区<span class="pill">当前无需验证</span></div><div class="row">设计团队<span class="pill pending">待验证或审核中</span></div></div>
+    </div><figcaption>组织与状态示例</figcaption></figure></section>
+    <section id="install"><h2>安装与使用</h2><ol>
+      <li><strong>解压下载的 ZIP</strong><p>把文件解压到固定目录，确认其中包含 <code>manifest.json</code>。安装后请保留此目录。</p></li>
+      <li><strong>加载扩展</strong><p>打开 <code>chrome://extensions</code>，启用「开发者模式」，点击「加载已解压的扩展程序」并选择该目录。</p></li>
+      <li><strong>查看组织状态</strong><p>登录 <a href="https://claude.ai/">claude.ai</a>，在该标签页点击扩展菜单里的「Claude KYC 查询」。展开组织详情可查看接口状态码。</p></li>
+    </ol></section>
+    <details><summary>查看安装包 SHA-256</summary><code>{{SHA256}}</code></details>
+  </main>
+  <footer><span>独立开发的非官方扩展</span><a href="https://github.com/VallierDev/claude-kyc-checker">参考项目 ↗</a></footer>
+</div></body></html>
