@@ -33,6 +33,10 @@ export async function queryOrganizations() {
     return "未知来源";
   }
 
+  function textField(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
   const base = "/api/organizations";
   try {
     const data = await read(base);
@@ -42,7 +46,16 @@ export async function queryOrganizations() {
     const items = [];
     for (const org of organizations) {
       const id = org?.uuid || org?.id;
-      const item = { name: org?.name || "未命名组织", id: typeof id === "string" ? id : "" };
+      const item = {
+        name: org?.name || "未命名组织",
+        id: typeof id === "string" ? id : "",
+        plan: textField(org?.plan),
+        organizationType: textField(org?.organization_type),
+        billingType: textField(org?.billing_type),
+        rateLimitTier: typeof org?.rate_limit_tier === "number"
+          ? String(org.rate_limit_tier) : textField(org?.rate_limit_tier),
+        capabilities: Array.isArray(org?.capabilities) ? org.capabilities.filter(x => typeof x === "string") : []
+      };
       items.push(item);
       if (!/^[a-zA-Z0-9_-]+$/.test(item.id)) {
         item.error = "缺少有效组织标识。";
@@ -54,8 +67,9 @@ export async function queryOrganizations() {
         item.status = kyc.status;
         item.provider = provider(kyc.vendor_inquiry_url);
         item.kind = typeof kyc.check_kind === "string" ? kyc.check_kind : "";
-        item.updated = typeof kyc.updated_at === "string" ? kyc.updated_at : "";
-        item.capabilities = Array.isArray(org.capabilities) ? org.capabilities.filter(x => typeof x === "string") : [];
+        item.created = textField(kyc.created_at);
+        item.updated = textField(kyc.updated_at);
+        item.completed = textField(kyc.completed_at);
       } catch (err) {
         item.error = err.message;
       }

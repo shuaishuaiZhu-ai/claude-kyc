@@ -27,8 +27,10 @@ function showItem(item) {
   card.append(details);
   append(details, "summary", "组织详情");
   for (const [name, value] of [
-    ["组织 ID", item.id], ["状态码", item.status], ["账号能力", item.capabilities?.join("、")],
-    ["验证服务", item.provider], ["检查类型", item.kind], ["更新时间", item.updated]
+    ["组织 ID", item.id], ["组织类型", item.organizationType], ["套餐", item.plan],
+    ["计费类型", item.billingType], ["限流层级", item.rateLimitTier], ["账号能力", item.capabilities?.join("、")],
+    ["状态码", item.status], ["验证服务", item.provider], ["检查类型", item.kind],
+    ["验证记录创建时间", item.created], ["验证记录更新时间", item.updated], ["验证完成时间", item.completed]
   ]) {
     if (value) append(details, "div", name + " · " + value);
   }
